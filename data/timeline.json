@@ -1,0 +1,94 @@
+{
+  "eras": [
+    {
+      "id": "core",
+      "years": "1953 to the 1970s",
+      "title": "Magnetic core memory",
+      "broke": "Delay lines and storage tubes were serial or fragile. A program had to wait for its bits to come round, or lost them.",
+      "replaced": "Tiny magnetic rings on a grid of wires. Whirlwind at MIT was the first computer to use core, in 1953. Any bit could be reached directly and it survived power off.",
+      "cost": "Reading a core erased it, so every read needed a write back. Cores were threaded onto wires and each bit was a physical part.",
+      "sources": [
+        { "label": "Computer History Museum: memory and storage timeline", "url": "https://www.computerhistory.org/timeline/memory-storage/" }
+      ]
+    },
+    {
+      "id": "cache",
+      "years": "1968",
+      "title": "Caches",
+      "broke": "Processors were already faster than core main memory, and making all of memory fast was too expensive.",
+      "replaced": "A small fast buffer between processor and main memory. The IBM System/360 Model 85, announced in 1968, was the first commercial computer with a cache (16 or 32 KB).",
+      "cost": "Speed now depends on the program. Code that revisits nearby data is fast; code that jumps around pays the full memory time. Hardware must also keep copies consistent.",
+      "sources": [
+        { "label": "IBM System/360 Model 85", "url": "https://en.wikipedia.org/wiki/IBM_System/360_Model_85" }
+      ]
+    },
+    {
+      "id": "dram",
+      "years": "1968 patent, 1970 Intel 1103",
+      "title": "Dynamic RAM",
+      "broke": "Core could not keep getting cheaper and smaller while each bit was assembled from wire and ferrite.",
+      "replaced": "Charge on a capacitor in silicon. Robert Dennard's one transistor cell patent was issued in June 1968. The 1 Kbit Intel 1103 of 1970 sold at about 1 cent per bit.",
+      "cost": "The charge leaks, so every row must be refreshed. Reading is destructive. Contents vanish without power.",
+      "sources": [
+        { "label": "Computer History Museum: MOS DRAM competes with core", "url": "https://www.computerhistory.org/siliconengine/mos-dynamic-ram-competes-with-magnetic-core-memory-on-price/" }
+      ]
+    },
+    {
+      "id": "fpm-edo",
+      "years": "1986 FPM, 1995 EDO in PCs",
+      "title": "Fast page mode and EDO",
+      "broke": "Sending the row address for every word wasted time when the next word was in the same row.",
+      "replaced": "Fast page mode (1986) keeps the row open and takes new column addresses. EDO holds the output while the next column starts; PCs adopted it from 1995 with the Intel 430FX chipset.",
+      "cost": "Only accesses within the open row gain. The interface was still asynchronous, so the controller had to guess safe delays.",
+      "sources": [
+        { "label": "Dynamic random-access memory", "url": "https://en.wikipedia.org/wiki/Dynamic_random-access_memory" }
+      ]
+    },
+    {
+      "id": "sdram",
+      "years": "1992 to 1993",
+      "title": "Synchronous DRAM",
+      "broke": "Asynchronous strobes could not be pipelined as bus clocks rose.",
+      "replaced": "A clocked command interface with bursts and independent internal banks. Samsung's 16 Mbit KM48SL2000 was made in 1992 and mass produced in 1993, the year JEDEC adopted its first SDRAM standard.",
+      "cost": "Controllers became state machines with many timing rules. Latency did not fall much; early SDRAM was somewhat slower than burst EDO.",
+      "sources": [
+        { "label": "Synchronous dynamic random-access memory", "url": "https://en.wikipedia.org/wiki/Synchronous_dynamic_random-access_memory" }
+      ]
+    },
+    {
+      "id": "wall",
+      "years": "1995",
+      "title": "The memory wall",
+      "broke": "From 1986 to 2000 processor speed improved about 55 percent a year while off chip memory response improved about 10 percent.",
+      "replaced": "Nothing replaced DRAM. Wulf and McKee named the problem in 1995, and designers answered with more levels of cache, wider buses and more requests in flight.",
+      "cost": "Chips spend much of their area and power on SRAM cache, and software has to care about locality.",
+      "sources": [
+        { "label": "Wulf and McKee, Hitting the memory wall, 1995", "url": "https://doi.org/10.1145/216585.216588" },
+        { "label": "Random-access memory: memory wall", "url": "https://en.wikipedia.org/wiki/Random-access_memory" }
+      ]
+    },
+    {
+      "id": "ddr",
+      "years": "1998 first chips, 2000 standard, DDR5 in 2020",
+      "title": "DDR SDRAM",
+      "broke": "One transfer per clock left bandwidth on the table, and the cell array itself could not be clocked much faster.",
+      "replaced": "Data on both clock edges, fed by fetching several bits at once from the array. Samsung shipped the first chip in 1998, JEDEC published JESD79 in June 2000, and DDR2 (2003), DDR3 (2007), DDR4 and DDR5 (2020) followed.",
+      "cost": "Generations do not fit each other's slots. Column latency in nanoseconds stayed around 10 to 15 ns, so the gain is mostly bandwidth.",
+      "sources": [
+        { "label": "DDR SDRAM", "url": "https://en.wikipedia.org/wiki/DDR_SDRAM" },
+        { "label": "SDRAM latency limits", "url": "https://en.wikipedia.org/wiki/Synchronous_dynamic_random-access_memory" }
+      ]
+    },
+    {
+      "id": "hbm",
+      "years": "2013 standard, 2015 first GPU",
+      "title": "High Bandwidth Memory",
+      "broke": "Feeding graphics and compute chips with more DRAM packages around the board cost too much power and space.",
+      "replaced": "DRAM dies stacked with through silicon vias beside the processor, with a 1024 bit interface per stack. JEDEC adopted JESD235 in October 2013; AMD's Fiji GPU shipped with it in 2015. HBM4 (April 2025) doubles the width to 2048 bits, up to 2 TB/s per stack.",
+      "cost": "Needs advanced packaging, usually a silicon interposer. It is expensive and capacity cannot be upgraded later.",
+      "sources": [
+        { "label": "High Bandwidth Memory", "url": "https://en.wikipedia.org/wiki/High_Bandwidth_Memory" }
+      ]
+    }
+  ]
+}

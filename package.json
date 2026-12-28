@@ -1,0 +1,6 @@
+{
+  "name": "memory-evolution",
+  "private": true,
+  "type": "module",
+  "scripts": { "check": "node tools/check.js" }
+}

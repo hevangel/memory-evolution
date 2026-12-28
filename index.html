@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Memory Evolution · How computers learned to remember faster</title>
+  <meta name="description" content="An interactive tutorial on computer memory: core memory, DRAM, FPM and EDO, SDRAM, DDR, HBM, caches and the memory wall." />
+  <meta name="color-scheme" content="dark light" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <a class="brand" href="#main">Memory<span>Evolution</span></a>
+    <nav aria-label="Sections">
+      <a href="#timeline">Timeline</a>
+      <a href="#waveform">Waveform</a>
+      <a href="#rowbuffer">Row buffer</a>
+      <a href="#cache">Cache</a>
+    </nav>
+    <button type="button" id="theme">Light theme</button>
+  </header>
+
+  <main id="main">
+    <h1>How computer memory evolved</h1>
+    <p class="lead">Each generation fixed one limit and paid for it somewhere else. This page is about the memory devices. For the wires and protocols between chips, see <a href="https://hevangel.github.io/bus-evolution/">Bus Evolution</a>.</p>
+
+    <section id="timeline" aria-labelledby="h-timeline">
+      <h2 id="h-timeline">Timeline</h2>
+      <ol id="eras" class="eras"><li>Loading the timeline. Serve this folder over HTTP; opening the file directly will not load the data.</li></ol>
+    </section>
+
+    <section id="waveform" class="lab" aria-labelledby="h-wave">
+      <h2 id="h-wave">DRAM timing waveform</h2>
+      <p>Read four words from one row. Each interface shortens the gap between the words. <strong>Simplified model:</strong> textbook burst patterns in bus clocks (such as 5-3-3-3), not the timing of any particular chip.</p>
+      <div class="controls" id="wave-modes" role="group" aria-label="DRAM interface"></div>
+      <div class="scroll" tabindex="0" role="region" aria-label="Waveform, scrolls sideways"><div id="wave"></div></div>
+      <p id="wave-readout" class="readout" aria-live="polite"></p>
+    </section>
+
+    <section id="rowbuffer" class="lab" aria-labelledby="h-row">
+      <h2 id="h-row">Row buffer simulator</h2>
+      <p>A DRAM bank reads a whole row into its sense amplifiers. Another access to that row is cheap; a different row must first close the old one. <strong>Simplified model:</strong> 4 banks, 8 rows, 15 ns each for precharge, row activate and column read. Refresh, queues and command overlap are left out.</p>
+      <div class="controls">
+        <label>Access pattern
+          <select id="row-pattern">
+            <option value="sequential">Sequential</option>
+            <option value="pingpong">Two rows, same bank</option>
+            <option value="twobanks">Two rows, two banks</option>
+            <option value="random">Pseudo random</option>
+          </select>
+        </label>
+        <label>Page policy
+          <select id="row-policy">
+            <option value="open">Open page (keep the row)</option>
+            <option value="closed">Closed page (close after each access)</option>
+          </select>
+        </label>
+        <button type="button" id="row-step">Step</button>
+        <button type="button" id="row-all">Run all</button>
+        <button type="button" id="row-reset">Reset</button>
+      </div>
+      <div id="banks" class="banks"></div>
+      <p id="row-readout" class="readout" aria-live="polite"></p>
+    </section>
+
+    <section id="cache" class="lab" aria-labelledby="h-cache">
+      <h2 id="h-cache">Cache simulator</h2>
+      <p>A 256 byte cache with least recently used replacement. <strong>Simplified model:</strong> loads only, one level, 1 ns hit and 50 ns miss penalty chosen for illustration.</p>
+      <div class="controls">
+        <label>Program
+          <select id="c-pattern">
+            <option value="sequential">Walk an array</option>
+            <option value="conflict">Two arrays, 256 bytes apart</option>
+            <option value="rows">16 x 16 matrix, by rows</option>
+            <option value="columns">16 x 16 matrix, by columns</option>
+          </select>
+        </label>
+        <label>Line size
+          <select id="c-line">
+            <option value="16">16 bytes</option>
+            <option value="32">32 bytes</option>
+            <option value="64">64 bytes</option>
+          </select>
+        </label>
+        <label>Associativity
+          <select id="c-ways">
+            <option value="1">Direct mapped</option>
+            <option value="2">2 way</option>
+            <option value="4">4 way</option>
+            <option value="0">Fully associative</option>
+          </select>
+        </label>
+        <button type="button" id="c-step">Step</button>
+        <button type="button" id="c-all">Run all</button>
+        <button type="button" id="c-reset">Reset</button>
+      </div>
+      <div class="scroll" tabindex="0" role="region" aria-label="Cache contents, scrolls sideways"><table id="c-table"></table></div>
+      <p id="c-readout" class="readout" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer>Source: <a href="https://github.com/hevangel/memory-evolution">hevangel/memory-evolution</a> · Wires and protocols: <a href="https://hevangel.github.io/bus-evolution/">Bus Evolution</a></footer>
+  <noscript><p>This tutorial needs JavaScript.</p></noscript>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
